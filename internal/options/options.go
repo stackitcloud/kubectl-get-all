@@ -21,6 +21,7 @@ import (
 	"os"
 
 	"k8s.io/cli-runtime/pkg/genericclioptions"
+	"k8s.io/cli-runtime/pkg/genericiooptions"
 	"k8s.io/cli-runtime/pkg/printers"
 	"k8s.io/klog/v2"
 
@@ -38,14 +39,14 @@ type KetallOptions struct {
 	Selector        string
 	FieldSelector   string
 	Exclusions      []string
-	Streams         *genericclioptions.IOStreams
+	Streams         *genericiooptions.IOStreams
 }
 
 func NewCmdOptions() *KetallOptions {
 	return &KetallOptions{
 		GenericCliFlags: genericclioptions.NewConfigFlags(true),
 		PrintFlags:      KAPrintFlags{genericclioptions.NewPrintFlags("")},
-		Streams: &genericclioptions.IOStreams{
+		Streams: &genericiooptions.IOStreams{
 			In:     os.Stdin,
 			Out:    os.Stdout,
 			ErrOut: os.Stderr,
@@ -55,7 +56,7 @@ func NewCmdOptions() *KetallOptions {
 
 // Sets up options with in-memory buffers as in- and output-streams
 func NewTestTestCmdOptions() (*KetallOptions, *bytes.Buffer, *bytes.Buffer, *bytes.Buffer) {
-	iostreams, in, out, errout := genericclioptions.NewTestIOStreams()
+	iostreams, in, out, errout := genericiooptions.NewTestIOStreams()
 	klog.SetOutput(errout)
 	return &KetallOptions{
 		GenericCliFlags: genericclioptions.NewConfigFlags(true),
